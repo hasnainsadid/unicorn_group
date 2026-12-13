@@ -7,5 +7,6 @@
     @include('frontend.pages.about.sections.about_us')
     @include('frontend.pages.about.sections.concerns')
     @include('frontend.pages.about.sections.overview')
-    @include('frontend.pages.about.sections.strengths')
+    {{-- @include('frontend.pages.about.sections.strengths') --}}
+    @include('frontend.pages.about.sections.choose_us')
 @endsection
