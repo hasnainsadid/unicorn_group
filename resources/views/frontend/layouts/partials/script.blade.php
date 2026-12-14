@@ -1,1 +1,1 @@
-<script src="{{ asset('frontend') }}/js/main.js"></script>
+<script src="{{ asset('frontend/js/main.js') }}?v={{ filemtime(public_path('frontend/js/main.js')) }}"></script>

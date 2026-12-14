@@ -128,34 +128,31 @@
 
   }
 
-  /* marquees: duplicate ticker content and size the clients loop to its logo group */
+  /* marquees: duplicate ticker content and size each loop to its original image group */
   const ticker = $('#tick'); if (ticker) ticker.innerHTML += ticker.innerHTML;
-  const clientsMarquee = $('.clients-marquee');
-  if (clientsMarquee) {
-    const clientsTrack = $('.clients-track', clientsMarquee);
-    if (clientsTrack) {
-      const clientsGroup = $('.track-set', clientsTrack);
-      if (clientsGroup) {
-        const fillClientsTrack = () => {
-          clientsTrack.querySelectorAll('.track-set[aria-hidden="true"]').forEach(group => group.remove());
-          const groupWidth = clientsGroup.getBoundingClientRect().width;
-          if (!groupWidth) return;
+  $$('.clients-marquee, .achievements-marquee').forEach(marquee => {
+    const track = $('.track', marquee);
+    const originalGroup = $('.track-set', track);
+    if (track && originalGroup) {
+      const fillTrack = () => {
+        track.querySelectorAll('.track-set[aria-hidden="true"]').forEach(group => group.remove());
+        const groupWidth = originalGroup.getBoundingClientRect().width;
+        if (!groupWidth) return;
 
-          while (clientsTrack.scrollWidth < clientsMarquee.clientWidth + groupWidth) {
-            const clone = clientsGroup.cloneNode(true);
-            clone.setAttribute('aria-hidden', 'true');
-            clientsTrack.appendChild(clone);
-          }
+        while (track.scrollWidth < marquee.clientWidth + groupWidth) {
+          const clone = originalGroup.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          track.appendChild(clone);
+        }
 
-          clientsTrack.style.setProperty('--marquee-shift', `-${groupWidth}px`);
-          clientsTrack.style.setProperty('--marquee-duration', `${groupWidth / 65}s`);
-        };
+        track.style.setProperty('--marquee-shift', `-${groupWidth}px`);
+        track.style.setProperty('--marquee-duration', `${groupWidth / 65}s`);
+      };
 
-        fillClientsTrack();
-        new ResizeObserver(fillClientsTrack).observe(clientsMarquee);
-      }
+      fillTrack();
+      new ResizeObserver(fillTrack).observe(marquee);
     }
-  }
+  });
 
   /* reveal on scroll, progress bars, counters */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 });

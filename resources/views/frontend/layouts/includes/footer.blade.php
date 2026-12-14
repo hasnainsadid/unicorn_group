@@ -32,6 +32,9 @@
                 <li><a href="{{ route('about') }}">About Us</a></li>
                 <li><a href="{{ route('management') }}">Management</a></li>
                 <li><a href="{{ route('about') }}#concerns">Our Concerns</a></li>
+                <li><a href="{{ route('projects.index') }}">Projects</a></li>
+                <li><a href="{{ route('news-events.index') }}">News &amp; Events</a></li>
+                <li><a href="{{ route('careers.index') }}">Career</a></li>
                 <li><a href="{{ route('gallery') }}">Gallery</a></li>
                 <li><a href="{{ route('contact') }}">Contact Us</a></li>
             </ul>

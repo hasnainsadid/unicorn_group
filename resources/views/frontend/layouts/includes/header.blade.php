@@ -13,6 +13,9 @@
 
                 @include('frontend.layouts.partials.concerns-menu')
                 
+                <li><a href="{{ route('projects.index') }}" class="{{ Route::is('projects.*') ? 'active' : '' }}">Projects</a></li>
+                <li><a href="{{ route('news-events.index') }}" class="{{ Route::is('news-events.*') ? 'active' : '' }}">News &amp; Events</a></li>
+                <li><a href="{{ route('careers.index') }}" class="{{ Route::is('careers.*') ? 'active' : '' }}">Career</a></li>
                 <li><a href="{{ route('gallery') }}" class="{{ Route::is('gallery*') ? 'active' : '' }}">Gallery</a>
                 </li>
                 <li><a href="{{ route('contact') }}" class="{{ Route::is('contact') ? 'active' : '' }}">Contact</a>

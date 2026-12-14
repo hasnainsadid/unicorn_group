@@ -67,6 +67,34 @@
             </a>
         </li>
 
+        <li class="menu-item {{ request()->routeIs('admin.projects.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.projects.index') }}" class="menu-link">
+                <i class="menu-icon icon-base ti tabler-building-community"></i>
+                <div>Projects</div>
+            </a>
+        </li>
+
+        <li class="menu-item {{ request()->routeIs('admin.achievements.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.achievements.index') }}" class="menu-link">
+                <i class="menu-icon icon-base ti tabler-award"></i>
+                <div>Achievements</div>
+            </a>
+        </li>
+
+        <li class="menu-item {{ request()->routeIs('admin.news-events.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.news-events.index') }}" class="menu-link">
+                <i class="menu-icon icon-base ti tabler-news"></i>
+                <div>News &amp; Events</div>
+            </a>
+        </li>
+
+        <li class="menu-item {{ request()->routeIs('admin.careers.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.careers.index') }}" class="menu-link">
+                <i class="menu-icon icon-base ti tabler-briefcase"></i>
+                <div>Career</div>
+            </a>
+        </li>
+
         <li class="menu-item {{ request()->routeIs('albums.*') ? 'active' : '' }}">
             <a href="{{ route('albums.index') }}" class="menu-link">
                 <i class="menu-icon icon-base ti tabler-photo"></i>
