@@ -1776,10 +1776,9 @@ header.site-header.scrolled {
     will-change: transform;
 }
 .achievement {
-    display: grid;
-    place-items: center;
-    width: 220px;
-    height: auto;
+    box-sizing: border-box;   /* padding সহ মোট height 450px */
+    width: 320px;
+    height: 450px;
     flex: none;
     overflow: hidden;
     padding: 14px;
@@ -1789,21 +1788,24 @@ header.site-header.scrolled {
     box-shadow: var(--shadow);
     transition: transform 0.3s, border-color 0.3s;
 }
+
 .achievement:hover {
     transform: translateY(-5px);
     border-color: var(--accent);
 }
+
 .achievement img {
+    display: block;
     width: 100%;
-    height: 320px;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
+    height: 100%;
+    object-fit: contain;      /* পুরো ছবি দেখাবে, কাটবে না */
+    border-radius: 8px;
 }
+
 @media (max-width: 640px) {
     .achievement {
         width: min(82vw, 360px);
-        height: 260px;
+        height: min(450px, 120vw);  /* ছোট screen-এ height কমবে */
     }
 }
 

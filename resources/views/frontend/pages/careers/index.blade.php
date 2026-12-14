@@ -9,7 +9,7 @@
             <div class="career-hero-copy">
                 <span class="eyebrow">Build what moves us</span>
                 <h2 class="section-title">Make your next move <span>matter.</span></h2>
-                <p class="section-sub">Join a team bringing dependable engineering solutions to life. Explore our current opportunities and grow your career with purpose.</p>
+                <p class="section-sub">Explore our current opportunities and grow your career with purpose.</p>
                 <a href="#open-roles" class="btn btn-primary">Explore open roles <span aria-hidden="true">↓</span></a>
             </div>
             <div class="career-hero-art" aria-hidden="true">
@@ -70,7 +70,7 @@
         </div>
     </section>
 
-    <section class="career-values">
+    {{-- <section class="career-values">
         <div class="container career-values-inner">
             <span class="career-values-mark" aria-hidden="true">UG</span>
             <div>
@@ -79,5 +79,5 @@
                 <p>Bring your ideas, develop your craft and work alongside people who care about quality, trust and meaningful service.</p>
             </div>
         </div>
-    </section>
+    </section> --}}
 @endsection
